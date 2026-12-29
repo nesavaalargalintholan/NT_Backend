@@ -15,7 +15,7 @@ router.get("/", async (req, res) => {
 router.get("/:id", async (req, res) => {
   try {
     const blog = await Blog.findById(req.params.id);
-    if (!blog) return res.status(404).json({ success: false, error: "Comment not found" });
+    if (!blog) return res.status(404).json({ success: false, error: "Not found" });
     res.json({ success: true, data: blog });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
@@ -35,7 +35,7 @@ router.post("/", async (req, res) => {
 router.put("/:id", async (req, res) => {
   try {
     const blog = await Blog.findByIdAndUpdate(req.params.id, req.body, { new: true });
-    if (!blog) return res.status(404).json({ success: false, error: "Comment not found" });
+    if (!blog) return res.status(404).json({ success: false, error: "Not found" });
     res.json({ success: true, data: blog });
   } catch (err) {
     res.status(400).json({ success: false, error: err.message });
@@ -45,7 +45,7 @@ router.put("/:id", async (req, res) => {
 router.delete("/:id", async (req, res) => {
   try {
     await Blog.findByIdAndDelete(req.params.id);
-    res.json({ success: true, message: "Comment deleted" });
+    res.json({ success: true, message: "Deleted" });
   } catch (err) {
     res.status(500).json({ success: false, error: err.message });
   }
